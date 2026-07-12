@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Md. Taseen Afraim</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="chip"></span>Taseen Afraim<small>EEE · AIUB</small></a>
+    <button class="nav-toggle" aria-label="Toggle menu"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="education.html">Education</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="certificates.html">Certificates</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <a href="index.html" class="back-home">Back to home</a>
+    <p class="breadcrumb"><a href="index.html">Home</a> / Projects</p>
+    <p class="eyebrow">04 / Projects</p>
+    <h1>Lab &amp; design projects</h1>
+    <p class="sub">Two full engineering lab reports: a renewable-energy power system, and a discrete-logic digital code lock — both simulated, prototyped, and tested.</p>
+  </div>
+</section>
+
+<!-- PROJECT 1: RENEWABLE ENERGY -->
+<section class="content-section">
+  <div class="wrap">
+    <div class="project-card">
+      <span class="role">Group project · AIUB, Dept. of Electrical &amp; Electronic Engineering</span>
+      <h3>Design of a Renewable Energy-Based Power System</h3>
+      <p>A solar photovoltaic power system that charges a 12V lead-acid battery through a charge controller, then converts that stored energy from 12V DC to 220V AC via a modified sine-wave inverter — aimed at off-grid and rural communities in Bangladesh where grid access is limited or unreliable. The system was designed, simulated in Proteus, and built as a working hardware prototype.</p>
+
+      <h3 style="font-size:1rem;margin-top:1.6rem">Objectives</h3>
+      <ul class="mini-list">
+        <li><span>Design a solar PV-based system charging a 12V battery through a charge controller</span></li>
+        <li><span>Design an inverter converting 12V DC to 220V AC at 50 Hz</span></li>
+        <li><span>Simulate the complete system in Proteus and verify performance</span></li>
+        <li><span>Build a hardware prototype and evaluate real-world performance</span></li>
+        <li><span>Run an economic feasibility analysis aligned to relevant SDGs</span></li>
+      </ul>
+
+      <h3 style="font-size:1rem">System design</h3>
+      <p>Four functional blocks: a 20W, 18V polycrystalline solar panel; a PWM charge controller built around an LM358 comparator and relay (protecting the battery above 14.4V and below 11.5V); a 12V, 7Ah sealed lead-acid battery; and a full-bridge (H-bridge) inverter using four IRF540N MOSFETs driven by a 555 timer/CD4047 oscillator pair, stepped up to 220V AC through a center-tapped 12V→220V, 50VA transformer.</p>
+
+      <div class="fig-row">
+        <figure class="fig">
+          <img src="images/renewable-inverter-diagram.jpg" alt="Inverter and 555 timer oscillator circuit diagram">
+          <figcaption>Fig. 1 — Inverter &amp; oscillator circuit diagram (555 timer, H-bridge MOSFETs, step-up transformer)</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="images/renewable-panel-spec.jpg" alt="Full system schematic simulated in Proteus">
+          <figcaption>Fig. 2 — Complete system schematic as simulated in Proteus Design Suite</figcaption>
+        </figure>
+      </div>
+
+      <h3 style="font-size:1rem">Simulation &amp; hardware results</h3>
+      <p>Proteus simulation confirmed an output close to the 220V AC / 50 Hz design target, with an inverter-stage efficiency of ~88.3%. The hardware prototype was then tested under no-load, half-load and full-load conditions:</p>
+
+      <div class="table-scroll">
+        <table class="data">
+          <thead><tr><th>Load condition</th><th>Output voltage (AC)</th><th>Frequency</th><th>Input current</th><th>Efficiency</th></tr></thead>
+          <tbody>
+            <tr><td>No load</td><td>223.4 V</td><td>49.8 Hz</td><td>0.31 A</td><td>—</td></tr>
+            <tr><td>Half load (25W)</td><td>220.1 V</td><td>50.0 Hz</td><td>2.68 A</td><td>87.2%</td></tr>
+            <tr><td>Full load (50W)</td><td>217.8 V</td><td>50.1 Hz</td><td>5.21 A</td><td>85.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="fig" style="max-width:420px">
+        <img src="images/renewable-charge-controller.jpg" alt="Oscilloscope capture from Proteus simulation">
+        <figcaption>Fig. 3 — Virtual oscilloscope capture from the Proteus simulation</figcaption>
+      </figure>
+
+      <p>Output voltage stayed within ±1.5% of the 220V target and frequency held at 50 Hz ± 0.2 Hz across all load conditions. Measured full-load efficiency (85.7%) closely tracked the simulated value, with the small gap attributed to transformer core losses and non-ideal component behavior versus the simulation model.</p>
+
+      <h3 style="font-size:1rem">Economic &amp; sustainability case</h3>
+      <p>A material cost estimate, break-even analysis and ten-year payback calculation demonstrated the system's financial viability for small-scale off-grid deployment. The project was framed around UN Sustainable Development Goal 7 (Affordable and Clean Energy) and SDG 13 (Climate Action).</p>
+
+      <h3 style="font-size:1rem">Conclusion</h3>
+      <p>The system reliably converts solar energy into usable 220V AC power for standard household loads, with simulation and hardware results in close agreement. Future work identified includes moving to a pure sine-wave (SPWM) inverter to cut harmonic distortion, adding MPPT charge control for up to 30% more energy harvest, scaling to 100–500W for real off-grid deployment, and adding ESP32-based IoT monitoring.</p>
+    </div>
+
+    <!-- PROJECT 2: DIGITAL CODE LOCK -->
+    <div class="project-card">
+      <span class="role">Group project · AIUB, Dept. of Electrical &amp; Electronic Engineering</span>
+      <h3>CD4017-Based Digital Code Lock</h3>
+      <p>An advanced digital code lock built entirely from CMOS logic ICs — no microcontroller — centered on five cascaded CD4017 decade counters. The lock accepts a flexible five-position combination (demonstrated as A-BB-C-D-E, i.e. one press of A, two presses of B, then single presses of C, D and E), with repeated-press support via diode OR logic, wrong-code detection via CD4081 AND gates, a timed NE555 reset, and LED feedback for stage progress, errors, and unlock.</p>
+
+      <h3 style="font-size:1rem;margin-top:1.6rem">Objectives</h3>
+      <ul class="mini-list">
+        <li><span>Build a five-stage sequential code lock on CD4017 counters, handling repeated digits and resetting on wrong entries</span></li>
+        <li><span>Add timed reset and clear LED visual indicators</span></li>
+        <li><span>Carry out hardware testing, analytical evaluation, cost estimation and limitation analysis</span></li>
+        <li><span>Demonstrate sequential logic principles in an engineering education context</span></li>
+      </ul>
+
+      <h3 style="font-size:1rem">How it works</h3>
+      <p>Five CD4017 decade counters are cascaded in series, one per code position; correct key presses advance the active counter and enable the next stage via the clock-inhibit pin. An NE555 timer in monostable mode (10kΩ resistor, 220µF capacitor) generates a ~70ms reset pulse whenever CD4081 AND gates detect an incorrect key. An 8-key matrix with 1N4148 diode OR logic allows repeated presses within a single position (enabling codes like "BB"). Stage-progress, error (blinking red) and unlock (steady green) LEDs give real-time feedback.</p>
+
+      <div class="fig-row">
+        <figure class="fig">
+          <img src="images/codelock-fsm.jpg" alt="Finite state machine model of the code lock">
+          <figcaption>Fig. 1 — Finite state machine (FSM) model of the A–BB–C–D–E code lock</figcaption>
+        </figure>
+        <figure class="fig">
+          <img src="images/codelock-schematic.jpg" alt="Full schematic of the CD4017-based digital code lock">
+          <figcaption>Fig. 2 — Full schematic: cascaded CD4017 counters, AND-gate error detection, NE555 reset</figcaption>
+        </figure>
+      </div>
+
+      <figure class="fig" style="max-width:560px">
+        <img src="images/codelock-breadboard.jpg" alt="Completed breadboard prototype of the digital code lock">
+        <figcaption>Fig. 3 — Completed breadboard prototype, powered by a 9V battery</figcaption>
+      </figure>
+
+      <h3 style="font-size:1rem">Testing &amp; results</h3>
+      <p>Built across two interconnected 830-pin breadboards with 100nF bypass capacitors for stability, the prototype was tested by entering correct sequences, deliberately introducing errors at different stages, and verifying repeated-press handling. Measured results closely matched theoretical predictions: the circuit advanced correctly on valid inputs, reset immediately on errors, and handled button debouncing effectively. Total component cost came to approximately <strong>$19</strong>.</p>
+
+      <h3 style="font-size:1rem">Trade-offs</h3>
+      <p>As a purely hardware-based design, the lock is resistant to software attacks, low-power, and highly educational for exploring counters, gates, timers and diode logic — but it has a fixed code length, no built-in physical locking mechanism, and visible progress LEDs that could leak information about entry progress.</p>
+
+      <h3 style="font-size:1rem">Conclusion</h3>
+      <p>The project met all of its design objectives without relying on microcontrollers or software, validating that discrete CMOS logic remains a practical, low-cost teaching tool and simple access-control option. Suggested next steps include an inactivity timeout, a lockout after repeated failed attempts, integration with a physical locking mechanism, a custom PCB, and power-optimization for battery-powered deployment.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="brand" style="margin-bottom:.5rem"><span class="chip"></span>Taseen Afraim</div>
+      <p class="fmeta">11/3 Middle Paikpara, Mirpur 1, Dhaka · taseen.afraim@gmail.com</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="certificates.html">Certificates</a></li>
+      <li><a href="mailto:taseen.afraim@gmail.com">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
